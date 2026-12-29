@@ -32,6 +32,10 @@ class Agent:
         self.on_stream_token = None
         self._last_tool_result = None
         self._cancelled = threading.Event()
+        # Approval gate: an edit can only be applied in a later turn than the one that
+        # proposed it, so the user always gets to see the diff and reply first.
+        self._turn = 0
+        self._proposed_in_turn: dict[str, int] = {}
         self._register_tools()
 
     def _register_tools(self):
@@ -43,6 +47,7 @@ class Agent:
 
     def run(self, user_message: str) -> str:
         self._cancelled.clear()
+        self._turn += 1
 
         self.messages.append({
             "role": "user",
@@ -317,7 +322,7 @@ class Agent:
         if self.on_tool_start:
             self.on_tool_start(tool_name, tool_input)
 
-        result = registry.execute(tool_name, tool_input)
+        result = self._gated_execute(tool_name, tool_input)
         summary = self._summarize_tool_result(tool_name, result)
 
         if self.on_tool_end:
@@ -334,6 +339,27 @@ class Agent:
                 "status": "success" if result.get("status") == "success" else "error"
             }
         }
+
+    def _gated_execute(self, tool_name: str, tool_input: dict) -> dict:
+        if tool_name == "local_apply_edit":
+            edit_id = str(tool_input.get("edit_id", ""))
+            proposed = self._proposed_in_turn.get(edit_id)
+            if proposed is None or proposed >= self._turn:
+                return {
+                    "status": "error",
+                    "error": (
+                        "Not applied: the user has not replied since this edit was proposed. "
+                        "Show them the diff and wait for their approval in their next message."
+                    ),
+                }
+        result = registry.execute(tool_name, tool_input)
+        if tool_name == "local_propose_edit" and result.get("status") == "success":
+            data = result.get("data")
+            if isinstance(data, dict) and data.get("edit_id"):
+                self._proposed_in_turn[str(data["edit_id"])] = self._turn
+        elif tool_name == "local_apply_edit" and result.get("status") == "success":
+            self._proposed_in_turn.pop(str(tool_input.get("edit_id", "")), None)
+        return result
 
     def _summarize_tool_result(self, tool_name: str, result: dict) -> str:
         status = result.get("status", "")

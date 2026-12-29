@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-label="How a Zuno investigation runs: a ticket, stack trace or plain question goes to the agent loop with your project context and similar past investigations from memory. The model chooses which tools to call, in parallel when it can: Jira, local code search and file reads, git log and blame, memory, and optionally GitHub, Glean and Slack. It stops when the evidence is enough and returns a case report: root cause, files and lines, a HIGH, MEDIUM or LOW confidence with a self-challenge, and next steps. The investigation is saved to memory. A fix is only proposed as a diff; it is applied only in a later turn, after you reply, and the code enforces that.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10z" fill="#6c7086"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="500" rx="24" fill="#1e1e2e"/>
+  <g font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <!-- input -->
+    <rect x="40" y="130" width="230" height="150" rx="18" fill="#313244" stroke="#f5c2e7" stroke-width="2"/>
+    <text x="155" y="172" font-size="30">🐛</text>
+    <text x="155" y="206" font-size="18" font-weight="700" fill="#cdd6f4">A ticket, a stack trace</text>
+    <text x="155" y="230" font-size="18" font-weight="700" fill="#cdd6f4">or a plain question</text>
+    <text x="155" y="258" font-size="14" fill="#a6adc8">"check SHOP-482"</text>
+    <line x1="272" y1="205" x2="438" y2="205" stroke="#6c7086" stroke-width="3" marker-end="url(#a)"/>
+    <text x="355" y="190" font-size="13" fill="#a6adc8">+ project context</text>
+    <text x="355" y="228" font-size="13" fill="#a6adc8">+ similar past cases</text>
+
+    <!-- hub -->
+    <circle cx="560" cy="205" r="118" fill="#181825" stroke="#cba6f7" stroke-width="3"/>
+    <circle cx="560" cy="205" r="140" fill="none" stroke="#cba6f7" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.6"/>
+    <text x="560" y="190" font-size="30">🧠</text>
+    <text x="560" y="224" font-size="19" font-weight="800" fill="#cdd6f4">Agent loop</text>
+    <text x="560" y="248" font-size="13" fill="#a6adc8">Claude picks the next tool,</text>
+    <text x="560" y="265" font-size="13" fill="#a6adc8">stops when it has the evidence</text>
+
+    <!-- tool chips around the hub -->
+    <g font-size="14" font-weight="600">
+      <rect x="455" y="30" width="96" height="34" rx="17" fill="#313244" stroke="#89b4fa"/><text x="503" y="52" fill="#cdd6f4">Jira</text>
+      <rect x="569" y="30" width="110" height="34" rx="17" fill="#313244" stroke="#89b4fa"/><text x="624" y="52" fill="#cdd6f4">code search</text>
+      <rect x="704" y="96" width="110" height="34" rx="17" fill="#313244" stroke="#89b4fa"/><text x="759" y="118" fill="#cdd6f4">read files</text>
+      <rect x="716" y="160" width="122" height="34" rx="17" fill="#313244" stroke="#89b4fa"/><text x="777" y="182" fill="#cdd6f4">git log, blame</text>
+      <rect x="704" y="282" width="96" height="34" rx="17" fill="#313244" stroke="#89b4fa"/><text x="752" y="304" fill="#cdd6f4">memory</text>
+      <rect x="315" y="282" width="90" height="34" rx="17" fill="#313244" stroke="#6c7086" stroke-dasharray="5 4"/><text x="360" y="304" fill="#a6adc8">GitHub</text>
+      <rect x="350" y="340" width="84" height="34" rx="17" fill="#313244" stroke="#6c7086" stroke-dasharray="5 4"/><text x="392" y="362" fill="#a6adc8">Glean</text>
+      <rect x="455" y="372" width="84" height="34" rx="17" fill="#313244" stroke="#6c7086" stroke-dasharray="5 4"/><text x="497" y="394" fill="#a6adc8">Slack</text>
+    </g>
+    <text x="400" y="420" font-size="13" fill="#7f849c">dashed = optional, only when configured</text>
+
+    <!-- output -->
+    <line x1="702" y1="230" x2="878" y2="230" stroke="#6c7086" stroke-width="3" marker-end="url(#a)"/>
+    <rect x="882" y="88" width="358" height="250" rx="18" fill="#313244" stroke="#a6e3a1" stroke-width="2"/>
+    <text x="1061" y="126" font-size="20" font-weight="800" fill="#a6e3a1">📋 Case report</text>
+    <g text-anchor="start" font-size="16" fill="#cdd6f4">
+      <text x="908" y="166">• Root cause, in plain words</text>
+      <text x="908" y="196">• Files and line numbers</text>
+      <text x="908" y="226">• Confidence: HIGH · MEDIUM · LOW</text>
+      <text x="924" y="248" font-size="13" fill="#a6adc8">with a self-challenge and what would raise it</text>
+      <text x="908" y="280">• Next steps you can pick</text>
+      <text x="908" y="310" fill="#a6adc8" font-size="14">saved to memory for next time</text>
+    </g>
+
+    <!-- fix gate -->
+    <rect x="600" y="410" width="640" height="66" rx="16" fill="#181825" stroke="#f9e2af" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="920" y="438" font-size="16" font-weight="700" fill="#f9e2af">Fix gate: propose a diff → you reply → apply</text>
+    <text x="920" y="462" font-size="14" fill="#a6adc8">an edit can't be applied in the same turn it was proposed; the code enforces it</text>
+    <path d="M1061 340 V406" stroke="#6c7086" stroke-width="3" marker-end="url(#a)"/>
+  </g>
+</svg>
