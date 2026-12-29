@@ -25,7 +25,9 @@ class BedrockClient:
 
     def __init__(self, model_id: str = None, region: str = None):
         self.model_id = model_id or os.getenv("BEDROCK_MODEL_ID", MODELS[DEFAULT_MODEL]["arn"])
-        self.region = region or os.getenv("AWS_REGION", "us-east-2")
+        # No hardcoded default: fall back to AWS_REGION, AWS_DEFAULT_REGION, then the
+        # AWS profile's own region (boto3 resolves that when region_name is None).
+        self.region = region or os.getenv("AWS_REGION") or os.getenv("AWS_DEFAULT_REGION") or None
         self.client = boto3.client("bedrock-runtime", region_name=self.region)
         self._current_model_key = self._resolve_model_key(self.model_id)
 

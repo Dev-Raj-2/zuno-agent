@@ -55,3 +55,19 @@ def test_anthropic_translation_and_replay(no_llm_env):
     assert out[1]["content"][1]["type"] == "tool_use"
     assert out[2]["content"][0]["type"] == "tool_result"
     assert out[2]["content"][0]["is_error"] is True
+
+
+def test_bedrock_region_has_no_hardcoded_default(monkeypatch):
+    import zuno.bedrock_client as bc
+
+    captured = {}
+    monkeypatch.setattr(bc.boto3, "client", lambda svc, region_name=None: captured.setdefault("r", region_name))
+    for var in ("AWS_REGION", "AWS_DEFAULT_REGION"):
+        monkeypatch.delenv(var, raising=False)
+    bc.BedrockClient(model_id="x")
+    assert captured["r"] is None  # boto3 then uses the AWS profile's region
+
+    captured.clear()
+    monkeypatch.setenv("AWS_DEFAULT_REGION", "eu-west-1")
+    bc.BedrockClient(model_id="x")
+    assert captured["r"] == "eu-west-1"
