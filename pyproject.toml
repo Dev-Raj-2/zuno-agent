@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zuno-agent"
+version = "0.2.0"
+description = "Conversational AI bug-investigation agent for teams using Jira and GitHub"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.50.0",
+    "boto3>=1.34.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "PyGithub>=2.1.1",
+    "prompt-toolkit>=3.0.0",
+    "slack-bolt>=1.18.0",
+    "slack-sdk>=3.27.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Debuggers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/Dev-Raj-2/zuno-agent"
+
+[project.scripts]
+zuno = "zuno.entrypoints:cli_main"
+zuno-bot = "zuno.entrypoints:bot_main"
+
+[tool.setuptools]
+packages = ["zuno", "zuno.tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E402", "E501", "E741"]
