@@ -4,33 +4,9 @@ Zuno is a conversational agent that investigates bugs in your codebase. Point it
 
 It works with any team that uses **Jira** and **GitHub** (or just local git clones). Slack and Glean are optional extras.
 
-```
-Dev ❯ check SHOP-482
+![Zuno investigating a Jira ticket](assets/demo.gif)
 
-  🧠 memory_read("SHOP-482 checkout discount")      → nothing found
-  🐛 jira_get_bug("SHOP-482")                       → Open: Discount applied twice on checkout
-  🔎 local_search_code("apply_discount")            → 3 matches in shoplite-api
-  📄 local_read_file("app/services/pricing.py")     → 212 lines
-  📜 local_git_log("app/services/pricing.py")       → 5 commits
-
-Zuno: Found it, Dev.
-
-  Root cause: `apply_discount()` in shoplite-api/app/services/pricing.py:88
-  runs on every cart recalculation, and line 94 adds the discount to
-  `order.adjustments` without checking whether it's already there. The
-  "update quantity" flow recalculates twice, so the code is applied twice.
-  This came in with commit a1b2c3d ("Recalculate totals on quantity change",
-  3 days ago), one day before the ticket was filed.
-
-  Fix: guard on the discount code before appending (snippet below).
-
-  Confidence: HIGH — read the code path end to end and the timing of the
-  commit matches the first report.
-
-  What next, Dev?
-  › ✏️ Propose a fix in the code?
-  › 🔎 Check for related open bugs?
-```
+*Zuno's tools (Jira, code search, file read, git log and blame) run live against [`demo/fake_jira.py`](demo/fake_jira.py) and a fictional repo; the answer is replayed from a real Claude session over that same output. [Reproduce it](demo/README.md).*
 
 ## Features
 
